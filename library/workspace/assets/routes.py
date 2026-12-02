@@ -348,13 +348,6 @@ def api_scan_asset():
 
 
 # ==================== Import from Excel ====================
-#
-# POST /api/assets/import  (multipart: file, mode, dry_run, resolutions)
-#   dry_run=1  -> only analyse the file and report what would happen
-#   otherwise  -> apply it. The file is parsed again here, so the user reviews
-#                 and applies exactly the same result.
-#   mode=merge   keep current assets, add new ones, resolve name conflicts
-#   mode=replace delete ALL current assets (+ scan results) and use the file
 
 @assets_bp.route("/api/assets/import/template", methods=["GET"])
 @login_required

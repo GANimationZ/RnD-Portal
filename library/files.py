@@ -4,9 +4,7 @@ from datetime import datetime
 from flask import current_app
 from werkzeug.utils import secure_filename
 
-# Whole request (all files of one upload together) may not exceed this.
-# Videos are the reason it is generous; the web server in front of the app
-# (nginx: client_max_body_size) must allow at least the same size.
+# Max upload size (nginx client_max_body_size must match or exceed this)
 MAX_UPLOAD_SIZE_MB = 100
 
 # At most this many files in ONE upload (one form submit).

@@ -211,13 +211,52 @@ def _empty_notice():
     return Paragraph("No employee data for this period.", ParagraphStyle("e", parent=S_NOTE, fontSize=11, spaceBefore=12))
 
 
+# ---------------------------------------------------------------- Signature block
+def _signature_block(prepared_by):
+    """3-column sign-off: Prepared by (auto-filled, whoever exported it) /
+    Reviewed by / Approved by (blank, signed after printing)."""
+    label_style = ParagraphStyle("sig-label", fontName="Helvetica-Bold", fontSize=9, textColor=BRAND_DARK)
+    name_style = ParagraphStyle("sig-name", fontName="Helvetica-Bold", fontSize=9.5, textColor=TEXT)
+    sub_style = ParagraphStyle("sig-sub", fontName="Helvetica", fontSize=8, textColor=MUTED)
+
+    prepared_name = (prepared_by or {}).get("name") or "-"
+    prepared_role = (prepared_by or {}).get("role") or ""
+    today = datetime.now().strftime("%d-%m-%Y")
+
+    columns = [
+        ("Prepared by", Paragraph(prepared_name, name_style), Paragraph(f"{prepared_role}  |  {today}", sub_style)),
+        ("Reviewed by", Spacer(1, 1), Paragraph("Name &amp; Date", sub_style)),
+        ("Approved by", Spacer(1, 1), Paragraph("Name &amp; Date", sub_style)),
+    ]
+
+    row_label = [Paragraph(label, label_style) for label, _, _ in columns]
+    row_space = [Spacer(1, 12 * mm) for _ in columns]       # blank area for a pen signature
+    row_name = [cell for _, cell, _ in columns]
+    row_sub = [cell for _, _, cell in columns]
+
+    table = Table(
+        [row_label, row_space, row_name, row_sub],
+        colWidths=[CONTENT_WIDTH / 3] * 3,
+        rowHeights=[6 * mm, 12 * mm, 5 * mm, 5 * mm],
+    )
+    table.setStyle(TableStyle([
+        ("LEFTPADDING", (0, 0), (-1, -1), 4),
+        ("RIGHTPADDING", (0, 0), (-1, -1), 16),
+        ("VALIGN", (0, 0), (-1, -1), "BOTTOM"),
+        # the signature line itself, directly above the name row
+        ("LINEABOVE", (0, 2), (-1, 2), 0.8, GRID),
+    ]))
+    return table
+
+
 # ---------------------------------------------------------------- Individual
-def build_individual_pdf(employees, period_label):
+def build_individual_pdf(employees, period_label, prepared_by=None):
     story = _title_bar("KPI DASHBOARD  -  Individual Performance", _subtitle(period_label, len(employees)))
     if employees:
         story += [_employee_table(employees), Spacer(1, 4 * mm), _legend_note()]
     else:
         story.append(_empty_notice())
+    story += [Spacer(1, 10 * mm), _signature_block(prepared_by)]
     return _render(story, "KPI Dashboard - Individual Performance")
 
 
@@ -360,7 +399,7 @@ def _stacked_chart(employees):
     return drawing
 
 
-def build_team_pdf(employees, period_label):
+def build_team_pdf(employees, period_label, prepared_by=None):
     story = _title_bar("KPI DASHBOARD  -  Team Summary", _subtitle(period_label, len(employees)))
     story.append(_stat_cards(employees))
     story.append(Spacer(1, 6 * mm))
@@ -379,4 +418,5 @@ def build_team_pdf(employees, period_label):
         story += [_employee_table(employees), Spacer(1, 4 * mm), _legend_note()]
     else:
         story.append(_empty_notice())
+    story += [Spacer(1, 10 * mm), _signature_block(prepared_by)]
     return _render(story, "KPI Dashboard - Team Summary")

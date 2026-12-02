@@ -37,11 +37,7 @@ def seed_users():
     db.session.commit()
 
 
-# Dummy PV assets so the Assets page can be tried right away. They are read
-# from library/seed_data/pv_assets.xlsx -- the same layout as the Import
-# template (No, Item Name, Serial Number, Owner, Location). To change the dummy
-# data, edit that Excel file; no code changes needed. Only inserted when the
-# asset table is empty.
+# Dummy PV assets (from seed_data/pv_assets.xlsx)
 ASSET_SEED_FILE = os.path.join(os.path.dirname(__file__), "seed_data", "pv_assets.xlsx")
 
 
@@ -56,9 +52,7 @@ def load_asset_seed():
     return [(r["name"], r["serial"], r["owner"], r["location"]) for r in rows if not r["error"]]
 
 
-# The first version of the sample data used serials with dashes
-# (e.g. FLK-87V-48210931). Databases that already contain those rows get them
-# converted to the new format once, so nothing has to be re-entered.
+# Legacy serial format migration (old dashed serials -> new format)
 LEGACY_SAMPLE_SERIALS = {
     "FLK-87V-48210931": "FLKE48210931",
     "TEK-MSO44-B0127845": "TEKT01278450",

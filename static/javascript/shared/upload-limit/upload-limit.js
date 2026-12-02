@@ -1,8 +1,4 @@
-// ====================================================================
-// Shared upload limits for <input type="file" data-max-files data-max-total-mb>
-// Checked right when files are picked, so the user is told immediately
-// instead of after a failed upload. The server enforces the same limits.
-// ====================================================================
+// ==================== Shared upload limits ====================
 document.addEventListener("change", (e) => {
   const input = e.target;
   if (!(input instanceof HTMLInputElement) || input.type !== "file") return;

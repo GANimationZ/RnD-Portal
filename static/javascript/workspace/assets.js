@@ -78,11 +78,8 @@ async function fetchAssets() {
   }
 }
 
-// ============================================================
-// ---- Summary ---- //
-// ============================================================
-// ---- Owners: not a fixed list. They come from the data (Excel imports and
-// Add/Edit); "PV" is always offered. Every owner dropdown is rebuilt from it.
+// ==================== Summary ====================
+// ---- Owners ----
 const DEFAULT_OWNER = "PV";
 const NEW_OWNER_VALUE = "__new__";
 
@@ -423,11 +420,7 @@ function initScanner() {
   serialInput.focus();
 }
 
-// ============================================================
-// ---- Add / Edit / Delete asset ---- //
-// The same popup is used for Add and Edit; #editingAssetId is empty when
-// adding and holds the asset id when editing.
-// ============================================================
+// ==================== Add / Edit / Delete asset ====================
 const ADD_FIELD_IDS = {
   name: "newAssetName",
   serial: "newAssetSerial",
@@ -626,15 +619,7 @@ function initAddAsset() {
   });
 }
 
-// ============================================================
-// ---- Import from Excel ---- //
-// Step 1: choose a file and Merge / Replace  ->  the server checks the file
-//         (dry run) and reports new rows, conflicts and rows with errors.
-// Step 2: review. Every conflict (same Serial Number, different Item Name,
-//         Owner or Location) needs a choice: keep the current data, use the
-//         file, or type new details. Then apply.
-// The file is sent again when applying, so what is reviewed is what is saved.
-// ============================================================
+// ==================== Import from Excel ====================
 const importState = { analysis: null, mode: "merge", currentCount: 0 };
 
 function importEl(id) {
@@ -996,10 +981,7 @@ function initImport() {
   );
 }
 
-// ============================================================
-// ---- Export (Excel .xlsx & CSV) ---- //
-// Columns: No, Item Name, Serial Number, Owner, Location
-// ============================================================
+// ==================== Export (Excel .xlsx & CSV) ====================
 
 // Prevents CSV formula injection: a cell starting with = + - @ runs as a
 // formula when opened in Excel, so prefix it with an apostrophe.

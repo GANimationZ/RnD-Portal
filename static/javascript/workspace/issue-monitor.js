@@ -417,12 +417,8 @@ function renderDashboardSummary() {
 // ---- Issue Register panel ---- //
 // ============================================================
 
-// ---- Assignee combobox: refetched whenever Category & Event change,
-// pulling Members whose scope (set in /admin/users) covers BOTH values.
-// The endpoint returns [] if either field isn't selected yet. ----
-// An issue cannot be registered while no Member is registered for its
-// Category + Event (the server refuses it too). Shows why and locks the
-// submit button; passing an empty message lifts the lock again.
+// ---- Assignee combobox ----
+// ---- Register-blocked message / submit lock ----
 let registerBlockedMessage = "";
 
 function setRegisterBlocked(message) {
@@ -1220,11 +1216,7 @@ function initListIssue() {
   initInlineDetail();
 }
 
-// ============================================================
-// ---- Priority Matrix panel -> Quarterly Gantt Chart ---- //
-// ============================================================
-// Current calendar quarter (Q1 Jan-Mar, Q2 Apr-Jun, etc) -- the Gantt
-// X-axis always shows the quarter that contains today.
+// ==================== Priority Matrix panel -> Quarterly Gantt Chart ====================
 function currentQuarterRange() {
   const today = new Date();
   const quarterIndex = Math.floor(today.getMonth() / 3); // 0..3

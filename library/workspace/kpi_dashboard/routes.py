@@ -382,7 +382,10 @@ def _export_month(xlsx_builder, pdf_builder_name, prefix):
             return jsonify({
                 "message": "PDF export needs the 'reportlab' package. Run: pip install -r requirements.txt",
             }), 500
-        buffer = getattr(kpi_pdf, pdf_builder_name)(employees, period_label)
+        from flask import session
+
+        prepared_by = {"name": session.get("username"), "role": session.get("role")}
+        buffer = getattr(kpi_pdf, pdf_builder_name)(employees, period_label, prepared_by)
         return send_file(
             buffer,
             as_attachment=True,

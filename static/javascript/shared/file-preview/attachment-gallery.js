@@ -1,11 +1,4 @@
-// ====================================================================
-// Attachment gallery: a grid of thumbnails for a list of files
-// ({ name, type, url }). Images and videos show a real thumbnail, other
-// files (PDF, Word, Excel, PowerPoint, ...) show a coloured file-type tile.
-// Clicking a tile opens the preview with arrows to move between files.
-//
-//   renderAttachmentGallery(containerElement, issue.attachments)
-// ====================================================================
+// ==================== Attachment gallery ====================
 (function () {
   function extensionOf(name) {
     const dot = String(name || "").lastIndexOf(".");
